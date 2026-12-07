@@ -1,0 +1,81 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout title="Nosotros - Tienda Austro">
+  <section class="nosotros-hero">
+    <span class="etiqueta">Nuestra Historia</span>
+    <h1>Artesanía con identidad del Austro ecuatoriano</h1>
+    <p>
+      En <strong>Tienda Austro</strong> trabajamos directamente con talleres familiares de
+      Cuenca, Gualaceo, Sígsig y Chordeleg para llevar piezas auténticas hechas a mano a cada hogar.
+    </p>
+  </section>
+
+  <section class="beneficios-section">
+    <h2>¿Por qué elegir Tienda Austro?</h2>
+    <div class="beneficios-grid">
+      <Beneficio
+        icono="🧶"
+        titulo="100% Hecho a Mano"
+        texto="Cada sombrero, macana, joya y pieza de cerámica conserva técnicas ancestrales transmitidas por generaciones."
+      />
+      <Beneficio
+        icono="🤝"
+        titulo="Comercio Justo"
+        texto="Pagamos precios justos y directos a los artesanos del Azuay, sin intermediarios."
+      />
+      <Beneficio
+        icono="🚚"
+        titulo="Envíos en Cuenca y todo el país"
+        texto="Empacamos cada producto con protección especial para que llegue intacto a tu puerta."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nosotros-hero {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3rem auto;
+  }
+
+  .etiqueta {
+    display: inline-block;
+    background-color: #f3e5d0;
+    color: #8c5828;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+
+  .nosotros-hero h1 {
+    font-size: 2.1rem;
+    color: #2c221e;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  .nosotros-hero p {
+    color: #6b5e57;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .beneficios-section h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #2c221e;
+    margin-bottom: 1.75rem;
+  }
+
+  .beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+</style>

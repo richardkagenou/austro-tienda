@@ -1,11 +1,44 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Catálogo - Tienda Austro">
+  <section id="catalogo" class="catalogo-section">
+    <h1>Catálogo</h1>
+    <p class="subtitulo">Mostrando {productos.length} productos</p>
+
+    <div class="productos-grid">
+      {productos.map((producto) => (
+        <ProductCard
+          nombre={producto.nombre}
+          precio={producto.precio}
+          categoria={producto.categoria}
+          imagen={producto.imagen}
+          descripcion={producto.descripcion}
+        />
+      ))}
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .catalogo-section h1 {
+    font-size: 1.85rem;
+    color: #2c221e;
+    margin-bottom: 0.25rem;
+  }
+
+  .subtitulo {
+    color: #6b5e57;
+    font-size: 0.92rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.75rem;
+  }
+</style>

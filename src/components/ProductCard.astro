@@ -1,0 +1,128 @@
+---
+interface Props {
+  nombre: string;
+  precio: number;
+  categoria: string;
+  imagen: string;
+  descripcion: string;
+  fondo?: string;
+}
+
+const {
+  nombre,
+  precio,
+  categoria,
+  imagen,
+  descripcion,
+  fondo = "#f3e8d2"
+} = Astro.props;
+---
+
+<article class="card">
+  <div class="card-img" style={`background-color: ${fondo};`}>
+    <img src={imagen} alt={nombre} />
+  </div>
+
+  <div class="card-body">
+    <span class="badge">{categoria}</span>
+    <h3>{nombre}</h3>
+    <p class="descripcion">{descripcion}</p>
+
+    <div class="card-footer">
+      <span class="precio">${precio.toFixed(2)}</span>
+      <button type="button" class="btn-agregar">Agregar</button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(44, 34, 30, 0.1);
+  }
+
+  .card-img {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .card-img img {
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: contain;
+  }
+
+  .card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .badge {
+    align-self: flex-start;
+    background-color: #f3e5d0;
+    color: #8c5828;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    color: #2c221e;
+    margin-bottom: 0.45rem;
+  }
+
+  .descripcion {
+    font-size: 0.88rem;
+    color: #6b5e57;
+    line-height: 1.45;
+    margin-bottom: 1.25rem;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  .precio {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #a9442a;
+  }
+
+  .btn-agregar {
+    background-color: #a9442a;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-agregar:hover {
+    background-color: #8b351f;
+  }
+</style>
